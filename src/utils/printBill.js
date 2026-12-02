@@ -96,11 +96,11 @@ export function buildQrPosterHtml({ shopName, tagline, address, phone, table, qr
   body { font-family: 'DM Sans', sans-serif; }
   .poster {
     width: 148mm; height: 210mm; position: relative; overflow: hidden;
-    background: #FFF8E7; color: #111;
+    background: #FFF8E7; color: #111; display: flex; flex-direction: column;
   }
   .top {
-    position: relative; height: 104mm; background: #C8001A; color: #FFF8E7;
-    padding: 10mm 10mm 0; overflow: hidden;
+    position: relative; height: 92mm; background: #C8001A; color: #FFF8E7;
+    padding: 8mm 10mm 0; overflow: hidden; flex-shrink: 0;
   }
   .top:before {
     content: ''; position: absolute; inset: 0;
@@ -110,95 +110,97 @@ export function buildQrPosterHtml({ shopName, tagline, address, phone, table, qr
       radial-gradient(circle at 80% 82%, rgba(17,17,17,.16), transparent 24%);
   }
   .ring { position: absolute; border-radius: 50%; border: 1.4px solid rgba(255,248,231,.28); }
-  .ring.a { width: 54mm; height: 54mm; right: -18mm; top: -16mm; }
-  .ring.b { width: 34mm; height: 34mm; left: -12mm; bottom: 14mm; border-color: rgba(255,216,0,.35); }
-  .dots { position: absolute; right: 10mm; top: 38mm; display: grid; grid-template-columns: repeat(5, 2.2mm); gap: 2mm; }
-  .dots span { width: 2.2mm; height: 2.2mm; border-radius: 50%; background: rgba(255,248,231,.45); }
+  .ring.a { width: 48mm; height: 48mm; right: -16mm; top: -14mm; }
+  .ring.b { width: 30mm; height: 30mm; left: -10mm; bottom: 12mm; border-color: rgba(255,216,0,.35); }
+  .dots { position: absolute; right: 10mm; top: 32mm; display: grid; grid-template-columns: repeat(5, 2mm); gap: 1.8mm; }
+  .dots span { width: 2mm; height: 2mm; border-radius: 50%; background: rgba(255,248,231,.45); }
   .kicker {
-    position: relative; display: inline-flex; align-items: center; gap: 1.8mm;
-    background: #111; color: #FFF8E7; padding: 1.8mm 3.5mm; border-radius: 999px;
-    font-size: 2.3mm; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    position: relative; display: inline-flex; align-items: center; gap: 1.5mm;
+    background: #111; color: #FFF8E7; padding: 1.5mm 3mm; border-radius: 999px;
+    font-size: 2.1mm; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
   }
-  .kicker i { width: 1.8mm; height: 1.8mm; border-radius: 50%; background: #FFD800; display: inline-block; }
+  .kicker i { width: 1.6mm; height: 1.6mm; border-radius: 50%; background: #FFD800; display: inline-block; }
   .brand {
-    position: relative; margin: 4mm 0 0; font-family: 'Anton', Impact, sans-serif;
-    font-size: 27mm; line-height: .82; letter-spacing: -.02em; text-transform: uppercase;
+    position: relative; margin: 3.5mm 0 0; font-family: 'Anton', Impact, sans-serif;
+    font-size: 24mm; line-height: .82; letter-spacing: -.02em; text-transform: uppercase;
   }
   .tagline {
-    position: relative; margin-top: 2.8mm; font-size: 3.1mm; font-weight: 800;
-    letter-spacing: .2em; text-transform: uppercase; color: rgba(255,248,231,.88);
+    position: relative; margin-top: 2mm; font-size: 2.7mm; font-weight: 800;
+    letter-spacing: .18em; text-transform: uppercase; color: rgba(255,248,231,.88);
   }
   .headline {
-    position: relative; margin-top: 7mm; max-width: 78mm;
-    font-family: 'Anton', Impact, sans-serif; font-size: 9.2mm; line-height: .95; text-transform: uppercase;
+    position: relative; margin-top: 5mm; max-width: 74mm;
+    font-family: 'Anton', Impact, sans-serif; font-size: 8mm; line-height: .95; text-transform: uppercase;
   }
   .headline span { color: #FFD800; }
   .sub {
-    position: relative; margin-top: 2.5mm; max-width: 72mm;
-    font-size: 3.1mm; line-height: 1.45; font-weight: 600; color: rgba(255,248,231,.88);
+    position: relative; margin-top: 2mm; max-width: 70mm;
+    font-size: 2.8mm; line-height: 1.4; font-weight: 600; color: rgba(255,248,231,.88);
   }
   .wave {
-    position: absolute; left: 0; right: 0; bottom: -1px; height: 14mm; background: #FFF8E7;
+    position: absolute; left: 0; right: 0; bottom: -1px; height: 12mm; background: #FFF8E7;
     border-radius: 100% 100% 0 0 / 100% 100% 0 0;
   }
-  .card-wrap { position: relative; margin: -18mm 10mm 0; }
+  .card-wrap { position: relative; margin: -14mm 10mm 0; flex-shrink: 0; }
   .card {
-    background: #FFF8E7; color: #111; border: 1.2mm solid #111; border-radius: 8mm;
-    padding: 6mm 6mm 5mm; box-shadow: 0 4mm 0 #111;
+    background: #FFF8E7; color: #111; border: 1.2mm solid #111; border-radius: 7mm;
+    padding: 5mm 5mm 4mm; box-shadow: 0 3mm 0 #111;
   }
-  .table-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 4mm; }
+  .table-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 3mm; }
   .table-label {
-    font-size: 2.4mm; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #C8001A;
+    font-size: 2.2mm; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: #C8001A;
   }
   .table-no {
-    margin-top: 0.5mm; font-family: 'Anton', Impact, sans-serif; font-size: 15mm; line-height: .85; color: #111;
+    margin-top: 0.4mm; font-family: 'Anton', Impact, sans-serif; font-size: 13mm; line-height: .85; color: #111;
   }
   .pill {
-    background: #FFD800; color: #111; padding: 2mm 3.8mm; border-radius: 999px;
-    font-size: 2.3mm; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+    background: #FFD800; color: #111; padding: 1.8mm 3.2mm; border-radius: 999px;
+    font-size: 2.1mm; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
   }
   .qr-shell {
-    margin: 4.5mm auto 0; width: 72mm; background: #fff; border-radius: 6mm; padding: 4mm;
+    margin: 3.5mm auto 0; width: 62mm; background: #fff; border-radius: 5mm; padding: 3.5mm;
     border: 1px solid rgba(17,17,17,.12);
   }
-  .qr { width: 64mm; height: 64mm; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+  .qr { width: 55mm; height: 55mm; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
   .qr svg, .qr img { width: 100% !important; height: 100% !important; display: block; }
   .scan {
-    margin: 4mm auto 0; width: fit-content; background: #111; color: #FFF8E7;
-    padding: 2.8mm 7mm; border-radius: 999px; font-family: 'Anton', Impact, sans-serif;
-    font-size: 4.8mm; letter-spacing: .05em; text-transform: uppercase;
+    margin: 3mm auto 0; width: fit-content; background: #111; color: #FFF8E7;
+    padding: 2.2mm 6mm; border-radius: 999px; font-family: 'Anton', Impact, sans-serif;
+    font-size: 4.2mm; letter-spacing: .05em; text-transform: uppercase;
   }
   .steps {
-    margin-top: 4mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm;
+    margin-top: 3mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8mm;
   }
   .step {
-    background: #FFF3CF; border: 1px solid rgba(17,17,17,.08); border-radius: 4mm;
-    padding: 2.4mm 2mm; text-align: center;
+    background: #FFF3CF; border: 1px solid rgba(17,17,17,.08); border-radius: 3.5mm;
+    padding: 2mm 1.5mm; text-align: center;
   }
   .step .n {
-    display: inline-grid; place-items: center; width: 5.2mm; height: 5.2mm; border-radius: 50%;
-    background: #C8001A; color: #FFF8E7; font-size: 2.3mm; font-weight: 800;
+    display: inline-grid; place-items: center; width: 4.8mm; height: 4.8mm; border-radius: 50%;
+    background: #C8001A; color: #FFF8E7; font-size: 2.1mm; font-weight: 800;
   }
   .step p {
-    margin: 1.6mm 0 0; font-size: 2.2mm; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 1.25;
+    margin: 1.2mm 0 0; font-size: 2mm; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; line-height: 1.2;
   }
   .bottom {
-    position: absolute; left: 10mm; right: 10mm; bottom: 8mm;
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 6mm;
+    margin-top: auto; padding: 4mm 10mm 7mm;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 5mm;
   }
-  .info { font-size: 2.7mm; line-height: 1.5; color: #333; max-width: 78mm; }
+  .info { font-size: 2.5mm; line-height: 1.45; color: #333; max-width: 76mm; }
   .info strong {
-    display: inline-block; margin-bottom: 1.5mm; background: #C8001A; color: #FFF8E7;
-    padding: 1.2mm 2.8mm; border-radius: 999px; font-size: 2.1mm; letter-spacing: .12em; text-transform: uppercase;
+    display: inline-block; margin-bottom: 1.2mm; background: #C8001A; color: #FFF8E7;
+    padding: 1mm 2.5mm; border-radius: 999px; font-size: 2mm; letter-spacing: .1em; text-transform: uppercase;
   }
   .made {
-    text-align: right; font-size: 2.4mm; font-weight: 700; color: #555; line-height: 1.45;
+    text-align: right; font-size: 2.3mm; font-weight: 700; color: #555; line-height: 1.4;
+    flex-shrink: 0;
   }
-  .made .heart { color: #C8001A; font-size: 2.8mm; }
+  .made .heart { color: #C8001A; font-size: 2.6mm; }
   .badge {
-    position: absolute; right: 8mm; top: 89mm; width: 20mm; height: 20mm; border-radius: 50%;
+    position: absolute; right: 7mm; top: -8mm; width: 18mm; height: 18mm; border-radius: 50%;
     background: #FFD800; color: #111; border: 1mm solid #111; display: grid; place-items: center;
-    font-family: 'Anton', Impact, sans-serif; font-size: 3.2mm; line-height: .95; text-align: center; transform: rotate(12deg);
+    font-family: 'Anton', Impact, sans-serif; font-size: 3mm; line-height: .95; text-align: center; transform: rotate(12deg);
+    z-index: 2;
   }
 </style>
 </head>
@@ -211,8 +213,8 @@ export function buildQrPosterHtml({ shopName, tagline, address, phone, table, qr
       <div class="kicker"><i></i> DIGITAL MENU</div>
       <h1 class="brand">${safeShop}</h1>
       <div class="tagline">${safeTagline}</div>
-      <div class="headline">Scan.<br/><span>Order.</span><br/>Enjoy.</div>
-      <p class="sub">Apna phone nikalo, QR scan karo, aur bina wait kiye order karo.</p>
+      <div class="headline">Scan. <span>Order.</span> Enjoy.</div>
+      <p class="sub">Phone nikalo, QR scan karo, aur bina wait kiye order karo.</p>
       <div class="wave"></div>
     </section>
 
