@@ -1,0 +1,19 @@
+node_modules/
+dist/
+dist-ssr/
+
+# Local secrets and environment. Keep .env.example committed.
+.env
+.env.local
+.env.*.local
+
+# Reference video frames extracted for design work.
+.ref_frames/
+
+# Logs and editor/OS noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

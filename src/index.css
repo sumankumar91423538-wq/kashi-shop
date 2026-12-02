@@ -1,0 +1,288 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --red: #c8001a;
+    --red-dark: #9e0014;
+    --cream: #fff8e7;
+    --black: #111111;
+    --white: #ffffff;
+    --muted: #6b6b6b;
+    color-scheme: light;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background: #efe3cf;
+    color: var(--black);
+    font-family: 'DM Sans', Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Anton', 'Bowlby One', 'Archivo Black', Impact, sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    line-height: 0.95;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: rgba(200, 0, 26, 0.9);
+    color: #fff8e7;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  input[type='search']::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+}
+
+@layer components {
+  /* Shared form language */
+  .field-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .input-clean {
+    width: 100%;
+    height: 44px;
+    border-radius: 14px;
+    border: 1px solid rgba(17, 17, 17, 0.1);
+    background: #ffffff;
+    padding: 0 0.9rem;
+    font-family: 'DM Sans', Inter, system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--black);
+    outline: none;
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .input-clean::placeholder {
+    color: rgba(17, 17, 17, 0.32);
+    font-weight: 500;
+  }
+
+  .input-clean:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 4px rgba(200, 0, 26, 0.08);
+  }
+
+  .input-clean[aria-invalid='true'] {
+    border-color: var(--red);
+    background: rgba(200, 0, 26, 0.025);
+  }
+
+  select.input-clean {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%236B6B6B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    padding-right: 2.4rem;
+    cursor: pointer;
+  }
+
+  /* Owner dashboard surfaces */
+  .admin-card {
+    border-radius: 20px;
+    border: 1px solid rgba(17, 17, 17, 0.07);
+    background: #ffffff;
+    box-shadow: 0 2px 14px rgba(17, 17, 17, 0.06);
+  }
+
+  /* Customer phone stage */
+  .customer-stage {
+    background:
+      radial-gradient(circle at 50% 42%, rgba(200, 0, 26, 0.1), transparent 44%),
+      #171512;
+  }
+
+  .device-shell {
+    position: relative;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--black);
+  }
+
+  .phone-screen {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: var(--cream);
+  }
+
+  .phone-scroll {
+    position: relative;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .phone-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Photographic grain used on the hero */
+  .grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.16;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  .stage-poster {
+    font-family: 'Anton', 'Bowlby One', 'Archivo Black', Impact, sans-serif;
+    font-size: clamp(72px, 9vw, 140px);
+    line-height: 0.8;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  .new-order-glow {
+    animation: chompo-order-glow 1.8s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .snap-carousel {
+    scroll-snap-type: x mandatory;
+  }
+
+  .snap-carousel > * {
+    scroll-snap-align: start;
+  }
+}
+
+/* Keep device gestures comfortable and respect notched phones. */
+.safe-bottom {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.on-red {
+  color-scheme: dark;
+}
+
+@keyframes chompo-order-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 0, 26, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(200, 0, 26, 0.12);
+  }
+}
+
+@media (min-width: 768px) {
+  .device-shell {
+    height: min(900px, calc(100dvh - 40px));
+    border: 9px solid #111111;
+    border-radius: 54px;
+    box-shadow:
+      0 40px 100px -30px rgba(0, 0, 0, 0.75),
+      0 0 0 1px rgba(255, 248, 231, 0.08);
+  }
+
+  .phone-screen {
+    border-radius: 45px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .new-order-glow {
+    animation: none;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+}

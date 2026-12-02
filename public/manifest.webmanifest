@@ -1,0 +1,59 @@
+{
+  "id": "./",
+  "name": "KASHI — Order & Pay",
+  "short_name": "KASHI",
+  "description": "KASHI customer ordering, live table tracking, waiter board and counter POS.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#FFF8E7",
+  "theme_color": "#C8001A",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": ["food", "business", "shopping"],
+  "icons": [
+    {
+      "src": "icons/kashi-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/kashi-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/kashi-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Live orders",
+      "short_name": "Orders",
+      "description": "Open the owner live kitchen board.",
+      "url": "./#/admin/orders",
+      "icons": [{ "src": "icons/kashi-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Waiter screen",
+      "short_name": "Waiter",
+      "description": "Open the live table board for waiters.",
+      "url": "./#/waiter",
+      "icons": [{ "src": "icons/kashi-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Order food",
+      "short_name": "Menu",
+      "description": "Open the KASHI customer menu.",
+      "url": "./#/",
+      "icons": [{ "src": "icons/kashi-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
