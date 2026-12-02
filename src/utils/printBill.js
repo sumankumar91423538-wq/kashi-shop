@@ -47,10 +47,13 @@ export function printHtmlDocument(html, { widthMm = 80 } = {}) {
       // Already removed.
     }
   };
-  iframe.srcdoc = html.replace(
-    '</head>',
-    `<style>@page{size:${Number(widthMm) || 80}mm auto;margin:0;}html,body{margin:0;}</style></head>`,
-  );
+  const hasPageRule = /@page\s*{/.test(html);
+  iframe.srcdoc = hasPageRule
+    ? html
+    : html.replace(
+        '</head>',
+        `<style>@page{size:${Number(widthMm) || 80}mm auto;margin:0;}html,body{margin:0;}</style></head>`,
+      );
   iframe.onload = () => {
     try {
       const frameWindow = iframe.contentWindow;
@@ -74,7 +77,7 @@ export function printHtmlDocument(html, { widthMm = 80 } = {}) {
 export function buildQrPosterHtml({ shopName, tagline, address, phone, table, qrSvg }) {
   const safeShop = escapeHtml(shopName || 'KASHI');
   const safeTagline = escapeHtml(tagline || 'CHAAT, SWEETS & CHAI');
-  const safeAddress = escapeHtml(address || '');
+  const safeAddress = escapeHtml(address || 'Your neighbourhood chaat shop');
   const safePhone = escapeHtml(phone || '');
   const safeTable = escapeHtml(table || '1');
   return `<!doctype html>
@@ -85,42 +88,166 @@ export function buildQrPosterHtml({ shopName, tagline, address, phone, table, qr
 <title>${safeShop} · Table ${safeTable} QR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
 <style>
   @page { size: A5 portrait; margin: 0; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #C8001A; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; background: #FFF8E7; }
   body { font-family: 'DM Sans', sans-serif; }
-  .poster { width: 148mm; min-height: 210mm; padding: 11mm; background: #C8001A; color: #FFF8E7; display: flex; flex-direction: column; position: relative; overflow: hidden; }
-  .poster:before { content: ''; position: absolute; width: 75mm; height: 75mm; border: 1.5px solid rgba(255,248,231,.28); border-radius: 50%; right: -28mm; top: -28mm; box-shadow: 0 0 0 8mm rgba(255,248,231,.03), 0 0 0 16mm rgba(255,248,231,.025); }
-  .brand { font-family: 'Anton', Impact, sans-serif; text-transform: uppercase; font-size: 30mm; line-height: .8; letter-spacing: -.02em; margin: 0; }
-  .tagline { margin-top: 3mm; font-size: 3.2mm; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; opacity: .85; }
-  .kicker { margin-top: 12mm; font-family: 'Anton', Impact, sans-serif; font-size: 5mm; letter-spacing: .06em; opacity: .9; }
-  .card { margin-top: 4mm; background: #FFF8E7; color: #111; border-radius: 8mm; padding: 8mm; text-align: center; transform: rotate(-1.3deg); }
-  .card .table { font-family: 'Anton', Impact, sans-serif; font-size: 12mm; line-height: 1; margin: 0; }
-  .qr { width: 68mm; height: 68mm; margin: 5mm auto; display: flex; align-items: center; justify-content: center; }
-  .qr svg { width: 100%; height: 100%; }
-  .scan { display: inline-block; background: #111; color: #FFF8E7; padding: 3mm 8mm; border-radius: 999px; font-family: 'Anton', Impact, sans-serif; font-size: 5mm; letter-spacing: .06em; }
-  .footer { margin-top: auto; padding-top: 8mm; font-size: 2.8mm; line-height: 1.5; opacity: .84; display: flex; justify-content: space-between; gap: 6mm; }
-  .footer strong { display: block; color: #111; background: #FFF8E7; width: fit-content; padding: 1.3mm 3mm; border-radius: 999px; font-size: 2.3mm; letter-spacing: .12em; margin-bottom: 2mm; }
-  .stamp { position: absolute; right: 9mm; bottom: 34mm; width: 28mm; height: 28mm; border: 1px dashed rgba(255,248,231,.6); border-radius: 50%; display: grid; place-items: center; font-family: 'Anton', Impact, sans-serif; font-size: 4mm; transform: rotate(12deg); }
+  .poster {
+    width: 148mm; height: 210mm; position: relative; overflow: hidden;
+    background: #FFF8E7; color: #111;
+  }
+  .top {
+    position: relative; height: 104mm; background: #C8001A; color: #FFF8E7;
+    padding: 10mm 10mm 0; overflow: hidden;
+  }
+  .top:before {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255,216,0,.22), transparent 18%),
+      radial-gradient(circle at 85% 15%, rgba(255,248,231,.18), transparent 20%),
+      radial-gradient(circle at 80% 82%, rgba(17,17,17,.16), transparent 24%);
+  }
+  .ring { position: absolute; border-radius: 50%; border: 1.4px solid rgba(255,248,231,.28); }
+  .ring.a { width: 54mm; height: 54mm; right: -18mm; top: -16mm; }
+  .ring.b { width: 34mm; height: 34mm; left: -12mm; bottom: 14mm; border-color: rgba(255,216,0,.35); }
+  .dots { position: absolute; right: 10mm; top: 38mm; display: grid; grid-template-columns: repeat(5, 2.2mm); gap: 2mm; }
+  .dots span { width: 2.2mm; height: 2.2mm; border-radius: 50%; background: rgba(255,248,231,.45); }
+  .kicker {
+    position: relative; display: inline-flex; align-items: center; gap: 1.8mm;
+    background: #111; color: #FFF8E7; padding: 1.8mm 3.5mm; border-radius: 999px;
+    font-size: 2.3mm; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+  }
+  .kicker i { width: 1.8mm; height: 1.8mm; border-radius: 50%; background: #FFD800; display: inline-block; }
+  .brand {
+    position: relative; margin: 4mm 0 0; font-family: 'Anton', Impact, sans-serif;
+    font-size: 27mm; line-height: .82; letter-spacing: -.02em; text-transform: uppercase;
+  }
+  .tagline {
+    position: relative; margin-top: 2.8mm; font-size: 3.1mm; font-weight: 800;
+    letter-spacing: .2em; text-transform: uppercase; color: rgba(255,248,231,.88);
+  }
+  .headline {
+    position: relative; margin-top: 7mm; max-width: 78mm;
+    font-family: 'Anton', Impact, sans-serif; font-size: 9.2mm; line-height: .95; text-transform: uppercase;
+  }
+  .headline span { color: #FFD800; }
+  .sub {
+    position: relative; margin-top: 2.5mm; max-width: 72mm;
+    font-size: 3.1mm; line-height: 1.45; font-weight: 600; color: rgba(255,248,231,.88);
+  }
+  .wave {
+    position: absolute; left: 0; right: 0; bottom: -1px; height: 14mm; background: #FFF8E7;
+    border-radius: 100% 100% 0 0 / 100% 100% 0 0;
+  }
+  .card-wrap { position: relative; margin: -18mm 10mm 0; }
+  .card {
+    background: #FFF8E7; color: #111; border: 1.2mm solid #111; border-radius: 8mm;
+    padding: 6mm 6mm 5mm; box-shadow: 0 4mm 0 #111;
+  }
+  .table-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 4mm; }
+  .table-label {
+    font-size: 2.4mm; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #C8001A;
+  }
+  .table-no {
+    margin-top: 0.5mm; font-family: 'Anton', Impact, sans-serif; font-size: 15mm; line-height: .85; color: #111;
+  }
+  .pill {
+    background: #FFD800; color: #111; padding: 2mm 3.8mm; border-radius: 999px;
+    font-size: 2.3mm; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap;
+  }
+  .qr-shell {
+    margin: 4.5mm auto 0; width: 72mm; background: #fff; border-radius: 6mm; padding: 4mm;
+    border: 1px solid rgba(17,17,17,.12);
+  }
+  .qr { width: 64mm; height: 64mm; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+  .qr svg, .qr img { width: 100% !important; height: 100% !important; display: block; }
+  .scan {
+    margin: 4mm auto 0; width: fit-content; background: #111; color: #FFF8E7;
+    padding: 2.8mm 7mm; border-radius: 999px; font-family: 'Anton', Impact, sans-serif;
+    font-size: 4.8mm; letter-spacing: .05em; text-transform: uppercase;
+  }
+  .steps {
+    margin-top: 4mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm;
+  }
+  .step {
+    background: #FFF3CF; border: 1px solid rgba(17,17,17,.08); border-radius: 4mm;
+    padding: 2.4mm 2mm; text-align: center;
+  }
+  .step .n {
+    display: inline-grid; place-items: center; width: 5.2mm; height: 5.2mm; border-radius: 50%;
+    background: #C8001A; color: #FFF8E7; font-size: 2.3mm; font-weight: 800;
+  }
+  .step p {
+    margin: 1.6mm 0 0; font-size: 2.2mm; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; line-height: 1.25;
+  }
+  .bottom {
+    position: absolute; left: 10mm; right: 10mm; bottom: 8mm;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 6mm;
+  }
+  .info { font-size: 2.7mm; line-height: 1.5; color: #333; max-width: 78mm; }
+  .info strong {
+    display: inline-block; margin-bottom: 1.5mm; background: #C8001A; color: #FFF8E7;
+    padding: 1.2mm 2.8mm; border-radius: 999px; font-size: 2.1mm; letter-spacing: .12em; text-transform: uppercase;
+  }
+  .made {
+    text-align: right; font-size: 2.4mm; font-weight: 700; color: #555; line-height: 1.45;
+  }
+  .made .heart { color: #C8001A; font-size: 2.8mm; }
+  .badge {
+    position: absolute; right: 8mm; top: 89mm; width: 20mm; height: 20mm; border-radius: 50%;
+    background: #FFD800; color: #111; border: 1mm solid #111; display: grid; place-items: center;
+    font-family: 'Anton', Impact, sans-serif; font-size: 3.2mm; line-height: .95; text-align: center; transform: rotate(12deg);
+  }
 </style>
 </head>
 <body>
   <main class="poster">
-    <h1 class="brand">${safeShop}</h1>
-    <div class="tagline">${safeTagline}</div>
-    <div class="kicker">POINT. TAP. EAT.</div>
-    <section class="card">
-      <p class="table">TABLE ${safeTable}</p>
-      <div class="qr">${qrSvg || ''}</div>
-      <div class="scan">SCAN TO ORDER</div>
+    <section class="top">
+      <div class="ring a"></div>
+      <div class="ring b"></div>
+      <div class="dots">${Array.from({ length: 15 }).map(() => '<span></span>').join('')}</div>
+      <div class="kicker"><i></i> DIGITAL MENU</div>
+      <h1 class="brand">${safeShop}</h1>
+      <div class="tagline">${safeTagline}</div>
+      <div class="headline">Scan.<br/><span>Order.</span><br/>Enjoy.</div>
+      <p class="sub">Apna phone nikalo, QR scan karo, aur bina wait kiye order karo.</p>
+      <div class="wave"></div>
     </section>
-    <div class="stamp">${safeShop}<br/>GOOD<br/>MOOD</div>
-    <footer class="footer">
-      <div><strong>FIND US</strong>${safeAddress || 'Your neighbourhood chaat shop'}<br/>${safePhone ? `Call ${safePhone}` : ''}</div>
-      <div style="text-align:right">Fresh food,<br/>fast tokens.<br/>Powered by KASHI</div>
-    </footer>
+
+    <div class="card-wrap">
+      <div class="badge">FAST<br/>ORDER</div>
+      <section class="card">
+        <div class="table-row">
+          <div>
+            <div class="table-label">Table Number</div>
+            <div class="table-no">${safeTable}</div>
+          </div>
+          <div class="pill">No App Needed</div>
+        </div>
+        <div class="qr-shell">
+          <div class="qr">${qrSvg || ''}</div>
+        </div>
+        <div class="scan">SCAN TO ORDER</div>
+        <div class="steps">
+          <div class="step"><span class="n">1</span><p>Scan QR</p></div>
+          <div class="step"><span class="n">2</span><p>Pick Dishes</p></div>
+          <div class="step"><span class="n">3</span><p>Place Order</p></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="bottom">
+      <div class="info">
+        <strong>Visit / Call</strong><br/>
+        ${safeAddress}${safePhone ? `<br/>${safePhone}` : ''}
+      </div>
+      <div class="made">
+        Fresh food, fast service<br/>
+        Made with <span class="heart">❤</span> by Prince
+      </div>
+    </div>
   </main>
 </body>
 </html>`;
